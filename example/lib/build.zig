@@ -1,4 +1,5 @@
 const std = @import("std");
+const zmake = @import("zmake");
 
 pub fn build(b: *std.Build) !void {
     const optimize = b.standardOptimizeOption(.{});
@@ -26,4 +27,9 @@ pub fn build(b: *std.Build) !void {
     // lib.installHeader(b.path("inc"), "");
     lib.installHeadersDirectory(b.path("inc"), "", .{});
     b.installArtifact(lib);
+
+    const compdb = b.addUpdateSourceFiles();
+    zmake.addCompileDatabase(b, compdb, lib, null, .{});
+    const step_compdb = b.step("compdb", "export compile_commands.json");
+    step_compdb.dependOn(&compdb.step);
 }

@@ -22,10 +22,10 @@ pub fn build(b: *std.Build) !void {
     });
     mod.addCSourceFiles(.{
         .root = b.path("src"),
-        .flags = &[_][]const u8 {
+        .flags = &[_][]const u8{
             "-DFOO",
         },
-        .files = &[_][]const u8 {
+        .files = &[_][]const u8{
             "foo1.c",
             "foo2.c",
         },
@@ -39,7 +39,8 @@ pub fn build(b: *std.Build) !void {
     });
     b.installArtifact(exe);
 
-    const compdb = zmake.exportCompileDatabase(b, exe, null, .{
+    const compdb = b.addUpdateSourceFiles();
+    zmake.addCompileDatabase(b, compdb, exe, null, .{
         .debug = true,
         .include_deps = &[_][]const u8{
             "add",
