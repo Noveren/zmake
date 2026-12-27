@@ -9,7 +9,7 @@ Requires Zig 0.17.x (verified with Zig 0.17.1).
 1. **Add zmake as a dependency** to your project using Zig's package manager:
 
    ```bash
-   $ zig fetch --save git+https://Noveren/zmake.git
+   $ zig fetch --save git+https://github.com/Noveren/zmake.git
    ```
 
 2. **Import and use zmake** in your `build.zig`:
